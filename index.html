@@ -57,20 +57,33 @@ button:disabled{opacity:.55;cursor:wait}
 #barras em{font-style:normal}
 #barras small{font-size:13px;margin-top:6px;white-space:nowrap}
 #fonteChuva{font-size:15px;margin-top:18px;max-width:75ch}
+.rio{background:#123a52;color:#fff}
+.rio .dentro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px}
+.rio h2{margin-bottom:6px}
+#nivel{font-size:clamp(44px,6vw,76px);line-height:1.05;font-weight:750;margin:14px 0 4px}
+#estadoRio{font-size:20px;font-weight:600;line-height:1.35}
+#tendencia,.rio .menor{font-size:15px;margin-top:10px}
+#grafico{width:100%;height:300px;display:block}
+#grafico text{font:13px Archivo,system-ui,sans-serif;fill:#fff}
+.areas{grid-column:1/-1;border-top:1px solid #ffffff55;padding-top:26px}
+.areas h3{font-size:20px;margin:0 0 6px}
+.areas dl{margin:18px 0 0}
+.areas dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid #ffffff33}
+.areas dt{font-weight:750}.areas dd{margin:0}
 .notas{background:#edf2ee}
 .notas .dentro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
 .notas h2{font-size:19px;margin-bottom:6px}
 .rodape{font-size:14px;color:var(--mute);padding-block:20px}
 @media(max-width:820px){.topo{grid-template-columns:minmax(0,1fr);min-height:0}#mapa{min-height:0;height:58vh}.notas .dentro{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){#painel{padding-bottom:118px}.serra{height:100px}#barras small em{display:none}#barras{height:190px}#lista li{grid-template-columns:minmax(0,1fr) auto}#lista li span:nth-child(2){grid-column:1/-1;grid-row:2}}
+@media(max-width:820px){.rio .dentro{grid-template-columns:minmax(0,1fr)}.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.areas dl div{grid-template-columns:minmax(0,1fr)}.marca nav{gap:16px;font-size:15px}#painel{padding-bottom:118px}.serra{height:100px}#barras small em{display:none}#barras{height:190px}#lista li{grid-template-columns:minmax(0,1fr) auto}#lista li span:nth-child(2){grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="marca">
   <strong><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#214534"/><path d="M4 26C8 15 14 10 19 11c5 1 8 7 11 15z" fill="#a9cf9a"/><path d="M19 11c5 1 8 7 11 15h-9c1-6 0-11-2-15z" fill="#6fa568"/><circle cx="25" cy="8" r="2.6" fill="#ff8a5c"/></svg>smartGreen</strong>
-  <nav aria-label="Seções"><a href="#deteccoes">Detecções</a><a href="#chuva">Chuva</a><a href="#entenda">Entenda os dados</a></nav>
+  <nav aria-label="Seções"><a href="#deteccoes">Detecções</a><a href="#chuva">Chuva</a><a href="#rio">Rio e enchentes</a><a href="#entenda">Entenda</a></nav>
 </header>
 <main>
 <div class="topo">
@@ -108,13 +121,38 @@ button:disabled{opacity:.55;cursor:wait}
   <div id="barras" role="img" aria-label="Chuva por dia"></div>
   <p id="fonteChuva">Barras listradas são hoje e a previsão. Valores em milímetros, estimados por modelo meteorológico e não medidos por pluviômetro no local. Fonte: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</p>
 </div></section>
+<section class="faixa rio" id="rio"><div class="dentro">
+  <div>
+    <h2>Rio Atibaia e enchentes</h2>
+    <p>Nível no posto da Av. São João, em Atibaia</p>
+    <p id="nivel">…</p>
+    <p id="estadoRio">Lendo o nível do rio…</p>
+    <p id="tendencia"></p>
+    <p class="menor">Passar da cota de extravasamento indica que o rio começa a sair da calha no posto e ocupar a várzea. Não quer dizer que as ruas estejam alagadas.</p>
+    <p class="emerg" style="margin-top:20px"><a href="tel:199">Ligue 199</a> <span>Risco de enchente? Fale com a Defesa Civil.</span></p>
+  </div>
+  <div>
+    <svg id="grafico" role="img" aria-label="Nível do rio nas últimas 48 horas"></svg>
+    <p class="menor">Últimas 48 horas, em metros. Leitura automática, sujeita a falhas e revisão. Fonte: <a href="https://cth.daee.sp.gov.br/sibh/">SP Águas, SIBH</a>, posto 3E-063.</p>
+  </div>
+  <div class="areas">
+    <h3>Onde já houve registro de cheia ou enxurrada</h3>
+    <p>São registros de três eventos, não um mapa de risco. O bairro inteiro não alaga necessariamente, e áreas fora da lista também podem ser atingidas.</p>
+    <dl>
+      <div><dt>Janeiro de 2011</dt><dd>Parque das Nações e Caetetuba, por inundação. Jardim Brasil e Estância Lince, por enxurrada de córregos.</dd></div>
+      <div><dt>Março de 2016</dt><dd>Portão, Água Espraiada, Maracanã, Iara, Rosário, Rio Acima, Boa Vista dos Gomes, Jardim Estância Brasil, Jardim Imperial, Jardim Alvinópolis II, Caetetuba, Jardim Sueli e Jardim Parque Real Atibaia.</dd></div>
+      <div><dt>Junho de 2016</dt><dd>Usina, Tanque, Boa Vista, Jardim Kanimar, Parque das Nações, Vila Mira, Centro, Jardim Imperial, Av. Alfredo André e as margens do rio em Caetetuba e Ressaca.</dd></div>
+    </dl>
+    <p class="menor">Fontes: <a href="https://www.gazetadopovo.com.br/vida-e-cidadania/moradores-de-bairros-de-atibaia-so-conseguem-visitar-as-casas-de-barco-e1om5igqj4k1ve74gm5ru5ky6">Gazeta do Povo (2011)</a> e <a href="https://www.editorarealize.com.br/editora/anais/sbgfa/2024/TRABALHO_COMPLETO_EV206_MD1_ID1448_TB301_21082024121837.pdf">Veronesi e Amorim (2024)</a>, com dados do SIDEC e do FIDE.</p>
+  </div>
+</div></section>
 <section class="faixa notas" id="entenda"><div class="dentro">
   <div><h2>Um foco não é sempre incêndio</h2><p>O satélite detecta calor. Pode ser queimada, indústria ou reflexo, e a posição é aproximada.</p></div>
   <div><h2>Nenhum foco não é garantia</h2><p>Nuvens, fogo pequeno ou fogo sob a mata podem impedir a detecção.</p></div>
   <div><h2>Há atraso</h2><p>Os dados costumam chegar dezenas de minutos depois da passagem do satélite, às vezes horas.</p></div>
 </div></section>
 </main>
-<footer class="faixa rodape"><div class="dentro">Dados: <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/">INPE, Programa Queimadas</a>. Página independente, sem vínculo com o INPE ou os Bombeiros. Horários de Brasília.</div></footer>
+<footer class="faixa rodape"><div class="dentro">Dados: <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/">INPE, Programa Queimadas</a>. Página independente, sem vínculo com o INPE, a SP Águas, os Bombeiros ou a Defesa Civil. Horários de Brasília.</div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>
@@ -284,9 +322,57 @@ async function chuva() {
   } finally { clearTimeout(alarme); }
 }
 
+const SIBH = 'https://cth.daee.sp.gov.br/sibh/api/v2/', POSTO = 30863;
+const metros = (cm) => (cm / 100).toFixed(2).replace('.', ',') + ' m';
+let desenhoRio = null;
+async function rio() {
+  const c = new AbortController(), alarme = setTimeout(() => c.abort(), 45000);
+  const ler = async (u) => { const r = await fetch(SIBH + u, { signal: c.signal }); if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); };
+  const data = (t) => encodeURIComponent(new Date(t).toISOString().slice(0, 16).replace('T', ' '));
+  try {
+    const agora = Date.now();
+    const [posto, m] = await Promise.all([ler('stations/' + POSTO), ler(`measurements?station_prefix_ids[]=${POSTO}&start_date=${data(agora - 2 * DIA)}&end_date=${data(agora)}`)]);
+    const v = posto.parameters.find((p) => p.name === 'StationPrefixReferenceValue').values;
+    const cotas = [['Atenção', v.attention], ['Alerta', v.alert], ['Emergência', v.emergency], ['Extravasamento', v.extravasation]].map(([n, x]) => ({ n, cm: parseFloat(x) }));
+    if (cotas.some((x, i) => !(x.cm > (i ? cotas[i - 1].cm : 0)))) throw Error('cotas');
+    const serie = m.measurements.map((x) => ({ t: Date.parse(x.date.replace(/\//g, '-').replace(' ', 'T') + 'Z'), cm: parseFloat(x.value) }))
+      .filter((x) => Number.isFinite(x.t) && x.cm > 0 && x.cm < 1500).sort((a, b) => a.t - b.t);
+    if (!serie.length) throw Error('sem leituras');
+    const u = serie.at(-1), acima = cotas.filter((x) => u.cm >= x.cm).at(-1), velho = agora - u.t > 2 * HORA;
+    $('nivel').textContent = metros(u.cm);
+    $('estadoRio').textContent = velho ? 'Leitura atrasada: este pode não ser o nível atual.' : acima ? `Acima da cota de ${acima.n.toLowerCase()} (${metros(acima.cm)})` : `Abaixo da cota de atenção (${metros(cotas[0].cm)})`;
+    const ontem = serie.reduce((a, b) => Math.abs(b.t - (u.t - DIA)) < Math.abs(a.t - (u.t - DIA)) ? b : a);
+    const dif = Math.round(u.cm - ontem.cm), temOntem = Math.abs(ontem.t - (u.t - DIA)) < HORA;
+    $('tendencia').textContent = (!temOntem ? '' : Math.abs(dif) < 2 ? 'Praticamente estável em 24 horas. ' : `${dif > 0 ? 'Subiu' : 'Baixou'} ${Math.abs(dif)} cm em 24 horas. `) + `Leitura de ${quando(u.t)}.`;
+    desenhoRio = { serie, cotas, u }; desenharRio();
+  } catch (e) {
+    desenhoRio = null; $('nivel').textContent = 'Sem leitura'; $('tendencia').textContent = ''; $('grafico').replaceChildren();
+    $('estadoRio').textContent = 'O posto da SP Águas não respondeu agora. Não é possível informar o nível do rio.';
+  } finally { clearTimeout(alarme); }
+}
+function desenharRio() {
+  if (!desenhoRio) return;
+  const { serie, cotas, u } = desenhoRio, svg = $('grafico'), W = svg.clientWidth, H = 300, base = H - 26, topo = 14;
+  const todos = [...serie.map((x) => x.cm), ...cotas.map((x) => x.cm)], min = Math.min(...todos) - 12, max = Math.max(...todos) + 12;
+  const t0 = serie[0].t, x = (t) => (t - t0) / Math.max(1, u.t - t0) * (W - 12), y = (n) => base - (n - min) / (max - min) * (base - topo);
+  const el = (n, a, txt) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; return e; };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let d = '', antes = 0;
+  for (const p of serie) { d += (p.t - antes > HORA ? 'M' : 'L') + x(p.t).toFixed(1) + ' ' + y(p.cm).toFixed(1); antes = p.t; }
+  svg.replaceChildren(
+    ...cotas.flatMap((c, i) => [
+      el('line', { x1: 0, x2: W, y1: y(c.cm), y2: y(c.cm), stroke: i === 3 ? '#ff9d76' : '#ffffff77', 'stroke-width': i === 3 ? 2 : 1, 'stroke-dasharray': '5 5' }),
+      el('text', { x: 0, y: y(c.cm) + 15 }, `${c.n}, ${metros(c.cm)}`)]),
+    el('path', { d, fill: 'none', stroke: '#8fd3f5', 'stroke-width': 4, 'stroke-linejoin': 'round' }),
+    el('circle', { cx: x(u.t), cy: y(u.cm), r: 6, fill: '#fff' }),
+    el('text', { x: 0, y: H - 4 }, quando(t0)), el('text', { x: W, y: H - 4, 'text-anchor': 'end' }, quando(u.t)));
+  svg.setAttribute('aria-label', `Nível do rio de ${quando(t0)} a ${quando(u.t)}: de ${metros(serie[0].cm)} para ${metros(u.cm)}.`);
+}
+const roRio = new ResizeObserver(desenharRio); roRio.observe($('grafico'));
+
 async function atualizar() {
   if (ocupado) return;
-  ocupado = true; chuva(); ultimaTentativa = Date.now();
+  ocupado = true; chuva(); rio(); ultimaTentativa = Date.now();
   const botoes = [$('b1'), $('b7'), $('recarregar')];
   botoes.forEach((b) => { b.disabled = true; });
   $('recarregar').textContent = 'Lendo…';
